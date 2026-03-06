@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAI Diagnosis - AI-Powered Healthcare Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-logo">
+            <i class="fas fa-heart"></i>
+        </div>
+        <div class="loading-text">MedAI Diagnosis</div>
+        <div class="loading-subtitle">AI-Powered Healthcare Platform</div>
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="nav-info">
+                    <h1>MedAI Diagnosis</h1>
+                    <p>AI-Powered Healthcare</p>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="nav-secure">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure & Private</span>
+                </div>
+                <div class="nav-user">
+                    <i class="fas fa-user"></i>
+                    <span id="username">nafisatabassumnusrat</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Progress Tracker -->
+    <div class="progress-tracker">
+        <div class="progress-container">
+            <div class="step-item active" data-step="1">
+                <div class="step-icon"><i class="fas fa-file-text"></i></div>
+                <span class="step-title">Submit Symptoms</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="step-item" data-step="2">
+                <div class="step-icon"><i class="fas fa-brain"></i></div>
+                <span class="step-title">AI Analysis</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="step-item" data-step="3">
+                <div class="step-icon"><i class="fas fa-clipboard-list"></i></div>
+                <span class="step-title">AI Summary</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="step-item" data-step="4">
+                <div class="step-icon"><i class="fas fa-stethoscope"></i></div>
+                <span class="step-title">Doctor Review</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="step-item" data-step="5">
+                <div class="step-icon"><i class="fas fa-comments"></i></div>
+                <span class="step-title">Follow-up Questions</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="step-item" data-step="6">
+                <div class="step-icon"><i class="fas fa-reply"></i></div>
+                <span class="step-title">Patient Response</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="step-item" data-step="7">
+                <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                <span class="step-title">Final Diagnosis</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="step-item" data-step="8">
+                <div class="step-icon"><i class="fas fa-pills"></i></div>
+                <span class="step-title">Prescription</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Step 1: Patient Information & Symptoms -->
+        <div id="step1" class="step-container active">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-icon-large">
+                        <i class="fas fa-file-text"></i>
+                    </div>
+                    <h1>Patient Information & Symptoms</h1>
+                    <p>Please provide your details and describe your symptoms</p>
+                </div>
+
+                <form id="patient-form" class="patient-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="patient-name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Age</label>
+                            <input type="number" id="patient-age" placeholder="Enter your age" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Symptoms</label>
+                        <div class="symptom-input">
+                            <input type="text" id="symptom-input" placeholder="Type a symptom...">
+                            <button type="button" id="add-symptom"><i class="fas fa-plus"></i></button>
+                        </div>
+                        
+                        <div class="common-symptoms">
+                            <p>Common symptoms:</p>
+                            <div class="symptom-tags">
+                                <span class="symptom-tag" data-symptom="Headache">Headache</span>
+                                <span class="symptom-tag" data-symptom="Fever">Fever</span>
+                                <span class="symptom-tag" data-symptom="Cough">Cough</span>
+                                <span class="symptom-tag" data-symptom="Fatigue">Fatigue</span>
+                                <span class="symptom-tag" data-symptom="Nausea">Nausea</span>
+                                <span class="symptom-tag" data-symptom="Dizziness">Dizziness</span>
+                                <span class="symptom-tag" data-symptom="Chest Pain">Chest Pain</span>
+                                <span class="symptom-tag" data-symptom="Shortness of Breath">Shortness of Breath</span>
+                            </div>
+                        </div>
+
+                        <div id="selected-symptoms" class="selected-symptoms"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Medical History</label>
+                        <textarea id="medical-history" placeholder="Any relevant medical history, allergies, or previous conditions..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-pills"></i> Current Medications</label>
+                        <textarea id="current-medications" placeholder="List any medications you're currently taking..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        Submit Information
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Step 2: AI Analysis -->
+        <div id="step2" class="step-container">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-icon-large ai-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h1>AI Analysis in Progress</h1>
+                    <p>Our AI is analyzing your symptoms using advanced medical algorithms</p>
+                </div>
+
+                <div class="patient-summary">
+                    <h3>Patient Information</h3>
+                    <div id="patient-summary-content"></div>
+                </div>
+
+                <div class="analysis-progress">
+                    <h3>Analysis Progress</h3>
+                    <div id="analysis-steps" class="analysis-steps"></div>
+                </div>
+
+                <div class="ai-visualization">
+                    <div class="ai-spinner"></div>
+                    <p>AI Neural Network Processing...</p>
+                </div>
+
+                <div id="analysis-complete" class="analysis-complete hidden">
+                    <div class="completion-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Analysis Complete!</h3>
+                    <p>AI has successfully processed your symptoms</p>
+                    <button class="btn-primary" onclick="goToStep(3)">
+                        View AI Summary
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: AI Summary -->
+        <div id="step3" class="step-container">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-icon-large summary-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h1>AI Analysis Summary</h1>
+                    <p>Comprehensive analysis ready for doctor review</p>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-left">
+                        <div class="confidence-card">
+                            <h3><i class="fas fa-target"></i> AI Confidence Score</h3>
+                            <div class="confidence-score">85%</div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: 85%"></div>
+                            </div>
+                            <p>High confidence analysis based on symptom patterns</p>
+                        </div>
+
+                        <div class="conditions-card">
+                            <h3><i class="fas fa-chart-line"></i> Possible Conditions</h3>
+                            <div id="possible-conditions"></div>
+                        </div>
+
+                        <div class="urgency-card">
+                            <h3><i class="fas fa-clock"></i> Urgency Assessment</h3>
+                            <div class="urgency-level low">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>
+                                    <p>Low Priority</p>
+                                    <span>Non-urgent consultation recommended</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-right">
+                        <div class="clinical-summary">
+                            <h3><i class="fas fa-activity"></i> Clinical Summary</h3>
+                            <div id="clinical-summary-text"></div>
+                        </div>
+
+                        <div class="risk-factors">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Risk Factors</h3>
+                            <div id="risk-factors-list"></div>
+                        </div>
+
+                        <div class="recommended-tests">
+                            <h3><i class="fas fa-vial"></i> Recommended Tests</h3>
+                            <div id="recommended-tests-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="goToStep(4)">
+                    Send to Doctor for Review
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4: Doctor Review -->
+        <div id="step4" class="step-container">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-icon-large doctor-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h1>Doctor Review</h1>
+                    <p>A qualified physician is reviewing your case</p>
+                </div>
+
+                <div class="doctor-review-grid">
+                    <div class="doctor-info">
+                        <h3><i class="fas fa-user"></i> Assigned Physician</h3>
+                        <div class="doctor-profile">
+                            <div class="doctor-avatar">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h4>Dr. Sarah Johnson</h4>
+                            <p>Internal Medicine</p>
+                        </div>
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <i class="fas fa-award"></i>
+                                <span>Experience: 12 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>Rating: 4.9</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>License: MD #12345</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-progress">
+                        <h3><i class="fas fa-comments"></i> Review Progress</h3>
+                        <div id="review-steps" class="review-steps"></div>
+                        
+                        <div id="review-complete" class="review-complete hidden">
+                            <div class="completion-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3>Review Complete</h3>
+                            <p>Dr. Sarah Johnson has additional questions to ensure accurate diagnosis</p>
+                            <button class="btn-primary" onclick="goToStep(5)">
+                                Proceed to Follow-up Questions
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Follow-up Questions -->
+        <div id="step5" class="step-container">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-icon-large questions-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h1>Follow-up Questions</h1>
+                    <p>Dr. Sarah Johnson has additional questions to ensure accurate diagnosis</p>
+                </div>
+
+                <div class="chat-interface">
+                    <div class="chat-header">
+                        <div class="doctor-info-mini">
+                            <div class="doctor-avatar-mini">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div>
+                                <h4>Dr. Sarah Johnson</h4>
+                                <span class="online-status"><i class="fas fa-circle"></i> Online now</span>
+                            </div>
+                        </div>
+                        <div class="chat-time" id="current-time"></div>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message doctor-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Hello! I've reviewed your case and the AI analysis. I have a few additional questions to ensure we provide you with the most accurate diagnosis and treatment plan.</p>
+                                <span class="message-time">2:33 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="typing-indicator hidden" id="typing-indicator">
+                        <div class="message-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="goToStep(6)">
+                    <i class="fas fa-paper-plane"></i>
+                    Answer Questions
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 6: Patient Response -->
+        <div id="step6" class="step-container">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-icon-large response-icon">
+                        <i class="fas fa-reply"></i>
+                    </div>
+                    <h1>Patient Response</h1>
+                    <p>Please provide detailed answers to help with your diagnosis</p>
+                </div>
+
+                <div class="question-progress">
+                    <div class="progress-text">
+                        <span>Question Progress</span>
+                        <span id="question-counter">1 of 5</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="question-progress" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-container">
+                    <!-- Questions will be dynamically loaded here -->
+                </div>
+
+                <div class="question-navigation">
+                    <button id="prev-question" class="btn-secondary" onclick="previousQuestion()" disabled>
+                        Previous
+                    </button>
+                    <div class="question-dots" id="question-dots"></div>
+                    <button id="next-question" class="btn-primary" onclick="nextQuestion()">
+                        Next
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 7: Final Diagnosis -->
+        <div id="step7" class="step-container">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-icon-large diagnosis-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Final Diagnosis</h1>
+                    <p>Doctor has completed the comprehensive evaluation</p>
+                </div>
+
+                <div id="diagnosis-analysis" class="diagnosis-analysis">
+                    <div class="analysis-progress">
+                        <h3><i class="fas fa-activity"></i> Final Analysis in Progress</h3>
+                        <div id="final-analysis-steps"></div>
+                    </div>
+                    <div class="ai-processing">
+                        <div class="ai-spinner"></div>
+                        <p>Doctor is finalizing your diagnosis...</p>
+                    </div>
+                </div>
+
+                <div id="diagnosis-results" class="diagnosis-results hidden">
+                    <div class="diagnosis-grid">
+                        <div class="primary-diagnosis">
+                            <h3><i class="fas fa-award"></i> Primary Diagnosis</h3>
+                            <div class="diagnosis-main">
+                                <div class="diagnosis-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h4>Viral Upper Respiratory Infection</h4>
+                                <p>ICD-10: J06.9</p>
+                            </div>
+                            <div class="diagnosis-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">92%</div>
+                                    <div class="stat-label">Confidence</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">Mild</div>
+                                    <div class="stat-label">Severity</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="clinical-details">
+                            <h3><i class="fas fa-file-text"></i> Clinical Assessment</h3>
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Expected Duration</strong>
+                                    <p>7-10 days</p>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-user-md"></i>
+                                <div>
+                                    <strong>Clinical Notes</strong>
+                                    <p>Patient presents with classic symptoms of viral upper respiratory infection. Recent onset, fever pattern, and exposure history support this diagnosis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="treatment-recommendations">
+                        <h3><i class="fas fa-chart-line"></i> Treatment Recommendations</h3>
+                        <div class="recommendations-grid">
+                            <div class="immediate-care">
+                                <h4>Immediate Care</h4>
+                                <div id="immediate-care-list"></div>
+                            </div>
+                            <div class="warning-signs">
+                                <h4>Warning Signs</h4>
+                                <div id="warning-signs-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="follow-up-info">
+                        <i class="fas fa-calendar"></i>
+                        <div>
+                            <h3>Follow-up Required</h3>
+                            <div class="follow-up-details">
+                                <div>
+                                    <p>Timeframe: <strong>7 days</strong></p>
+                                </div>
+                                <div>
+                                    <p>Purpose: <strong>Monitor symptom progression</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" onclick="goToStep(8)">
+                        Generate Digital Prescription
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 8: Digital Prescription -->
+        <div id="step8" class="step-container">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-icon-large prescription-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h1>Digital Prescription</h1>
+                    <p>Your treatment plan and prescription are ready</p>
+                </div>
+
+                <div id="prescription-generating" class="prescription-generating">
+                    <div class="ai-spinner"></div>
+                    <h3>Generating Your Prescription</h3>
+                    <p>Creating personalized treatment plan based on diagnosis...</p>
+                    <div class="generation-steps">
+                        <div class="gen-step completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Validating diagnosis</span>
+                        </div>
+                        <div class="gen-step completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Selecting appropriate medications</span>
+                        </div>
+                        <div class="gen-step active">
+                            <div class="gen-spinner"></div>
+                            <span>Creating digital prescription</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="prescription-display" class="prescription-display hidden">
+                    <div class="prescription-header">
+                        <div class="prescription-info">
+                            <h3>Digital Prescription</h3>
+                            <div class="prescription-details">
+                                <p><strong>Prescription ID:</strong> RX-2025-001234</p>
+                                <p><strong>Date Issued:</strong> <span id="current-date"></span></p>
+                                <p><strong>Patient:</strong> <span id="prescription-patient"></span></p>
+                            </div>
+                        </div>
+                        <div class="verification-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <p>Verified</p>
+                        </div>
+                    </div>
+
+                    <div class="prescription-body">
+                        <div class="doctor-patient-info">
+                            <div class="info-section">
+                                <p><strong>Prescribing Physician</strong></p>
+                                <p>Dr. Sarah Johnson</p>
+                                <p class="text-muted">MD #12345</p>
+                            </div>
+                            <div class="info-section">
+                                <p><strong>Diagnosis</strong></p>
+                                <p>Viral Upper Respiratory Infection</p>
+                                <p class="text-muted">ICD-10: J06.9</p>
+                            </div>
+                        </div>
+
+                        <div class="medications-section">
+                            <h3><i class="fas fa-pills"></i> Prescribed Medications</h3>
+                            <div id="medications-list"></div>
+                        </div>
+
+                        <div class="instructions-section">
+                            <h3><i class="fas fa-file-text"></i> Additional Instructions</h3>
+                            <div id="general-instructions"></div>
+                        </div>
+
+                        <div class="pharmacy-info">
+                            <h3>Partner Pharmacy</h3>
+                            <div class="pharmacy-details">
+                                <div>
+                                    <p><strong>MedAI Partner Pharmacy</strong></p>
+                                    <p>123 Health Street, Medical City, MC 12345</p>
+                                </div>
+                                <div>
+                                    <p>Contact: (555) 987-6543</p>
+                                    <p>Available for pickup or delivery</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="prescription-actions">
+                        <div class="send-options">
+                            <h3>Send Prescription</h3>
+                            <div class="send-methods">
+                                <label>
+                                    <input type="radio" name="sendMethod" value="email" checked>
+                                    <i class="fas fa-envelope"></i>
+                                    Email (nafisatabassumnusrat@example.com)
+                                </label>
+                                <label>
+                                    <input type="radio" name="sendMethod" value="sms">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    SMS (+1 XXX-XXX-XXXX)
+                                </label>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn-primary" id="send-prescription">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Send Prescription
+                                </button>
+                                <button class="btn-secondary" onclick="downloadPrescription()">
+                                    <i class="fas fa-download"></i>
+                                    Download PDF
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="process-complete">
+                            <h3>Process Complete</h3>
+                            <div class="completion-status">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <p><strong>Diagnosis Complete</strong></p>
+                                    <span>Your digital prescription is ready</span>
+                                </div>
+                            </div>
+                            <div class="final-actions">
+                                <button class="btn-primary" onclick="goHome()">
+                                    <i class="fas fa-home"></i>
+                                    Return to Home
+                                </button>
+                                <button class="btn-secondary" onclick="startOver()">
+                                    <i class="fas fa-redo"></i>
+                                    Start New Diagnosis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="prescription-sent" class="prescription-sent hidden">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Prescription Sent Successfully!</h3>
+                        <p>Your prescription has been sent via email. Please check your inbox for the digital prescription.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

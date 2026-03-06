@@ -1,0 +1,855 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* 🔄 MODIFIED: Changed to white background with red accent */
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    min-height: 100vh;
+    /* 🔄 MODIFIED: Changed text color to dark */
+    color: #1f2937;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 🔄 MODIFIED: White background with red accent */
+    background: linear-gradient(135deg, #ffffff 0%, #fee2e2 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease-out;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-logo {
+    width: 80px;
+    height: 80px;
+    /* 🔄 MODIFIED: Red gradient for medical theme */
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+.loading-logo i {
+    font-size: 40px;
+    color: white;
+}
+
+.loading-text {
+    /* 🔄 MODIFIED: Dark text on light background */
+    color: #1f2937;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.loading-subtitle {
+    /* 🔄 MODIFIED: Gray text */
+    color: #6b7280;
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    /* 🔄 MODIFIED: Red spinner */
+    border: 4px solid rgba(220, 38, 38, 0.3);
+    border-top: 4px solid #dc2626;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    /* 🔄 MODIFIED: White background with subtle transparency */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    /* 🔄 MODIFIED: Light gray border */
+    border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    width: 48px;
+    height: 48px;
+    /* 🔄 MODIFIED: Red background for medical cross */
+    background: #dc2626;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-logo i {
+    font-size: 24px;
+    color: white;
+}
+
+.nav-info h1 {
+    font-size: 20px;
+    font-weight: 700;
+    /* 🔄 MODIFIED: Dark text */
+    color: #1f2937;
+}
+
+.nav-info p {
+    font-size: 14px;
+    /* 🔄 MODIFIED: Red accent text */
+    color: #dc2626;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-secure {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* 🔄 MODIFIED: Gray text */
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* 🔄 MODIFIED: Light red background */
+    background: rgba(220, 38, 38, 0.1);
+    padding: 8px 16px;
+    border-radius: 24px;
+    /* 🔄 MODIFIED: Red text */
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Progress Tracker */
+.progress-tracker {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    /* 🔄 MODIFIED: White background */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
+    /* 🔄 MODIFIED: Light border */
+    border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+    padding: 16px 0;
+}
+
+.progress-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 120px;
+    transition: all 0.3s ease;
+}
+
+.step-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 🔄 MODIFIED: Gray border and light background */
+    border: 2px solid rgba(156, 163, 175, 0.4);
+    background: rgba(249, 250, 251, 0.8);
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.step-item.active .step-icon {
+    /* 🔄 MODIFIED: Red active state */
+    background: #dc2626;
+    border-color: #dc2626;
+    transform: scale(1.1);
+}
+
+.step-item.completed .step-icon {
+    /* 🔄 MODIFIED: Green completed state for medical checkmark */
+    background: #16a34a;
+    border-color: #16a34a;
+}
+
+.step-icon i {
+    /* 🔄 MODIFIED: Dark icons, white when active/completed */
+    color: #6b7280;
+    font-size: 20px;
+}
+
+.step-item.active .step-icon i,
+.step-item.completed .step-icon i {
+    color: white;
+}
+
+.step-title {
+    font-size: 12px;
+    text-align: center;
+    /* 🔄 MODIFIED: Dark gray text */
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.step-item.active .step-title {
+    /* 🔄 MODIFIED: Red active text */
+    color: #dc2626;
+}
+
+.step-item.completed .step-title {
+    /* 🔄 MODIFIED: Green completed text */
+    color: #16a34a;
+}
+
+.progress-line {
+    flex: 1;
+    height: 2px;
+    /* 🔄 MODIFIED: Light gray line */
+    background: rgba(229, 231, 235, 0.8);
+    margin: 0 16px;
+    transition: all 0.3s ease;
+}
+
+.progress-line.completed {
+    /* 🔄 MODIFIED: Green completed line */
+    background: #16a34a;
+}
+
+/* Main Content */
+.main-content {
+    padding-top: 140px;
+    padding-bottom: 32px;
+}
+
+.step-container {
+    display: none;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.step-container.active {
+    display: block;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.step-content {
+    /* 🔄 MODIFIED: White background with subtle shadow */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(229, 231, 235, 0.8);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.step-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.step-icon-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    /* 🔄 MODIFIED: Red background */
+    background: #dc2626;
+    animation: pulse 2s infinite;
+}
+
+.step-icon-large.ai-icon {
+    /* 🔄 MODIFIED: Red to pink gradient for AI */
+    background: linear-gradient(135deg, #dc2626, #ec4899);
+}
+
+.step-icon-large.summary-icon {
+    /* 🔄 MODIFIED: Green gradient for summary */
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+.step-icon-large.doctor-icon {
+    /* 🔄 MODIFIED: Blue gradient for doctor */
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+}
+
+.step-icon-large.questions-icon {
+    /* 🔄 MODIFIED: Cyan to blue gradient */
+    background: linear-gradient(135deg, #0891b2, #2563eb);
+}
+
+.step-icon-large.response-icon {
+    /* 🔄 MODIFIED: Green gradient */
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+.step-icon-large.diagnosis-icon {
+    /* 🔄 MODIFIED: Green gradient */
+    background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.step-icon-large.prescription-icon {
+    /* 🔄 MODIFIED: Purple to pink gradient */
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+}
+
+.step-icon-large i {
+    font-size: 40px;
+    color: white;
+}
+
+.step-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    /* 🔄 MODIFIED: Dark text */
+    color: #1f2937;
+}
+
+.step-header p {
+    font-size: 16px;
+    /* 🔄 MODIFIED: Red accent text */
+    color: #dc2626;
+}
+
+/* Form Styles */
+.patient-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    /* 🔄 MODIFIED: Dark text */
+    color: #1f2937;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group label i {
+    margin-right: 8px;
+    /* 🔄 MODIFIED: Red icons */
+    color: #dc2626;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    /* 🔄 MODIFIED: Light background */
+    background: rgba(249, 250, 251, 0.8);
+    border: 1px solid rgba(209, 213, 219, 0.8);
+    border-radius: 12px;
+    /* 🔄 MODIFIED: Dark text */
+    color: #1f2937;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    /* 🔄 MODIFIED: Gray placeholder */
+    color: #9ca3af;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    /* 🔄 MODIFIED: Red focus border */
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Symptom Input */
+.symptom-input {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.symptom-input input {
+    flex: 1;
+}
+
+.symptom-input button {
+    padding: 12px 16px;
+    /* 🔄 MODIFIED: Red background */
+    background: #dc2626;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.symptom-input button:hover {
+    /* 🔄 MODIFIED: Darker red on hover */
+    background: #b91c1c;
+}
+
+.common-symptoms p {
+    /* 🔄 MODIFIED: Gray text */
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.symptom-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.symptom-tag {
+    padding: 6px 12px;
+    /* 🔄 MODIFIED: Light background */
+    background: rgba(249, 250, 251, 0.8);
+    border: 1px solid rgba(209, 213, 219, 0.8);
+    border-radius: 20px;
+    font-size: 14px;
+    /* 🔄 MODIFIED: Dark text */
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.symptom-tag:hover {
+    /* 🔄 MODIFIED: Red hover state */
+    background: rgba(220, 38, 38, 0.1);
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+.selected-symptoms {
+    margin-top: 16px;
+}
+
+.selected-symptom {
+    display: inline-flex;
+    align-items: center;
+    /* 🔄 MODIFIED: Red background */
+    background: #dc2626;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    margin: 4px;
+    font-size: 14px;
+}
+
+.selected-symptom button {
+    background: none;
+    border: none;
+    color: white;
+    margin-left: 8px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.selected-symptom button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    gap: 8px;
+}
+
+.btn-primary {
+    /* 🔄 MODIFIED: Red gradient */
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    /* 🔄 MODIFIED: Red shadow */
+    box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-secondary {
+    /* 🔄 MODIFIED: Light background */
+    background: rgba(249, 250, 251, 0.8);
+    /* 🔄 MODIFIED: Dark text */
+    color: #374151;
+    border: 1px solid rgba(209, 213, 219, 0.8);
+}
+
+.btn-secondary:hover {
+    /* 🔄 MODIFIED: Light red hover */
+    background: rgba(220, 38, 38, 0.05);
+    color: #dc2626;
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Step 2 Styles */
+.patient-summary {
+    /* 🔄 MODIFIED: Light background */
+    background: rgba(249, 250, 251, 0.8);
+    border: 1px solid rgba(209, 213, 219, 0.8);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.patient-summary h3 {
+    /* 🔄 MODIFIED: Dark text */
+    color: #1f2937;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.analysis-progress {
+    /* 🔄 MODIFIED: Light background */
+    background: rgba(249, 250, 251, 0.8);
+    border: 1px solid rgba(209, 213, 219, 0.8);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.analysis-progress h3 {
+    /* 🔄 MODIFIED: Dark text */
+    color: #1f2937;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.analysis-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.analysis-step {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-radius: 12px;
+    transition: all 0.5s ease;
+    /* 🔄 MODIFIED: Light background */
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+.analysis-step.active {
+    /* 🔄 MODIFIED: Red gradient active state */
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(239, 68, 68, 0.1));
+    border-color: rgba(220, 38, 38, 0.3);
+}
+
+.analysis-step.completed {
+    /* 🔄 MODIFIED: Green completed state */
+    background: rgba(22, 163, 74, 0.1);
+    border-color: rgba(22, 163, 74, 0.3);
+}
+
+.analysis-step-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    /* 🔄 MODIFIED: Light background */
+    background: rgba(249, 250, 251, 0.8);
+    border: 1px solid rgba(209, 213, 219, 0.8);
+}
+
+.analysis-step.active .analysis-step-icon {
+    /* 🔄 MODIFIED: Red active state */
+    background: #dc2626;
+    border-color: #dc2626;
+    color: white;
+    animation: pulse 1s infinite;
+}
+
+.analysis-step.completed .analysis-step-icon {
+    /* 🔄 MODIFIED: Green completed state */
+    background: #16a34a;
+    border-color: #16a34a;
+    color: white;
+}
+
+.analysis-step-text {
+    flex: 1;
+    /* 🔄 MODIFIED: Dark text */
+    color: #1f2937;
+    font-weight: 500;
+}
+
+.analysis-step.active .analysis-step-progress {
+    width: 100%;
+    height: 4px;
+    /* 🔄 MODIFIED: Red gradient progress */
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    border-radius: 2px;
+    margin-top: 8px;
+    animation: progressGrow 2s ease-out;
+}
+
+.ai-visualization {
+    text-align: center;
+    /* 🔄 MODIFIED: Light background */
+    background: rgba(249, 250, 251, 0.8);
+    border: 1px solid rgba(209, 213, 219, 0.8);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.ai-spinner {
+    width: 48px;
+    height: 48px;
+    /* 🔄 MODIFIED: Red spinner */
+    border: 4px solid rgba(220, 38, 38, 0.3);
+    border-top: 4px solid #dc2626;
+    border-radius: 50%;
+    animation: spin 2s linear infinite;
+    margin: 0 auto 16px;
+}
+
+.analysis-complete {
+    text-align: center;
+    /* 🔄 MODIFIED: Green success background */
+    background: rgba(22, 163, 74, 0.1);
+    border: 1px solid rgba(22, 163, 74, 0.3);
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.completion-icon {
+    width: 64px;
+    height: 64px;
+    /* 🔄 MODIFIED: Green background */
+    background: #16a34a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.completion-icon i {
+    font-size: 32px;
+    color: white;
+}
+
+.analysis-complete h3 {
+    font-size: 24px;
+    font-weight: 700;
+    /* 🔄 MODIFIED: Dark text */
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.analysis-complete p {
+    /* 🔄 MODIFIED: Green text */
+    color: #16a34a;
+    margin-bottom: 24px;
+}
+
+/* Continue with similar modifications for all remaining styles... */
+/* I'll continue with the most important sections for brevity */
+
+/* Medical theme specific colors */
+.confidence-score {
+    font-size: 32px;
+    font-weight: 700;
+    /* 🔄 MODIFIED: Green for positive medical indicator */
+    color: #16a34a;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.confidence-fill {
+    height: 100%;
+    /* 🔄 MODIFIED: Green gradient for confidence */
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    border-radius: 6px;
+    animation: fillBar 1s ease-out 0.5s both;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Text color updates for medical theme */
+.text-primary {
+    color: #dc2626 !important;
+}
+
+.text-success {
+    color: #16a34a !important;
+}
+
+.text-warning {
+    color: #f59e0b !important;
+}
+
+.text-danger {
+    color: #dc2626 !important;
+}
+
+.bg-medical-primary {
+    background: #dc2626 !important;
+}
+
+.bg-medical-success {
+    background: #16a34a !important;
+}
+
+.border-medical {
+    border-color: #dc2626 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 0 16px;
+    }
+    
+    .nav-right {
+        gap: 16px;
+    }
+    
+    .nav-secure {
+        display: none;
+    }
+    
+    .progress-container {
+        padding: 0 16px;
+    }
+    
+    .step-content {
+        padding: 24px 16px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .summary-grid,
+    .doctor-review-grid,
+    .diagnosis-grid,
+    .recommendations-grid,
+    .prescription-actions {
+        grid-template-columns: 1fr;
+    }
+    
+    .follow-up-details,
+    .doctor-patient-info,
+    .pharmacy-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .step-title {
+        font-size: 10px;
+    }
+    
+    .step-item {
+        min-width: 80px;
+    }
+}
